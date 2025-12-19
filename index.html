@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PanxModz - Media Sosial Gaming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Russo+One&family=Audiowide&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background animasi */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(120, 119, 198, 0.3) 0%, transparent 20%),
+                radial-gradient(circle at 80% 80%, rgba(255, 119, 198, 0.3) 0%, transparent 20%),
+                radial-gradient(circle at 40% 60%, rgba(120, 219, 255, 0.2) 0%, transparent 20%);
+            background-color: #0a0a1a;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.5;
+            }
+            25% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-200px) translateX(-50px);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translateY(-100px) translateX(-100px);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.5;
+            }
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px;
+            background: rgba(10, 10, 30, 0.7);
+            border-radius: 20px;
+            border: 2px solid #00f3ff;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 40px rgba(0, 243, 255, 0.8), 0 0 60px rgba(255, 0, 255, 0.4);
+            }
+        }
+
+        .logo {
+            font-family: 'Russo One', sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff0080);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 0, 255, 0.7);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 0, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(255, 0, 255, 0.9), 0 0 30px rgba(0, 255, 255, 0.7), 0 0 40px rgba(255, 0, 128, 0.5);
+            }
+        }
+
+        .tagline {
+            font-family: 'Audiowide', sans-serif;
+            font-size: 1.5rem;
+            color: #00ffea;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 234, 0.7);
+            animation: colorShift 5s infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% {
+                color: #00ffea;
+            }
+            50% {
+                color: #ff00ff;
+            }
+            100% {
+                color: #00ff80;
+            }
+        }
+
+        /* Grid tombol */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        /* Tombol */
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px 25px;
+            background: rgba(20, 20, 40, 0.8);
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .social-btn i {
+            font-size: 2rem;
+            margin-right: 20px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .btn-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-title {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .btn-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-weight: normal;
+        }
+
+        /* Warna khusus untuk setiap tombol */
+        .tiktok-btn {
+            border-color: #ff0050;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(255, 0, 80, 0.3));
+        }
+
+        .tiktok-btn i {
+            color: #ff0050;
+            text-shadow: 0 0 10px rgba(255, 0, 80, 0.7);
+        }
+
+        .youtube-btn {
+            border-color: #ff0000;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(255, 0, 0, 0.3));
+        }
+
+        .youtube-btn i {
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+        }
+
+        .whatsapp-btn {
+            border-color: #25d366;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(37, 211, 102, 0.3));
+        }
+
+        .whatsapp-btn i {
+            color: #25d366;
+            text-shadow: 0 0 10px rgba(37, 211, 102, 0.7);
+        }
+
+        .admin-btn {
+            border-color: #00a8ff;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(0, 168, 255, 0.3));
+        }
+
+        .admin-btn i {
+            color: #00a8ff;
+            text-shadow: 0 0 10px rgba(0, 168, 255, 0.7);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: rgba(10, 10, 30, 0.7);
+            border-radius: 15px;
+            border: 1px solid #00f3ff;
+            font-size: 0.9rem;
+            color: #a0a0ff;
+        }
+
+        .gaming-text {
+            font-family: 'Audiowide', sans-serif;
+            color: #00ffea;
+            text-shadow: 0 0 10px rgba(0, 255, 234, 0.7);
+            animation: flicker 2s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 0 0 10px rgba(0, 255, 234, 0.7), 0 0 20px rgba(0, 255, 234, 0.5);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.8rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .buttons-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .social-btn {
+                padding: 18px 20px;
+                font-size: 1.1rem;
+            }
+            
+            .btn-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1rem;
+            }
+            
+            .social-btn {
+                padding: 15px 18px;
+                font-size: 1rem;
+            }
+            
+            .btn-title {
+                font-size: 1.1rem;
+            }
+            
+            .social-btn i {
+                font-size: 1.7rem;
+                margin-right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background animasi -->
+    <div class="animated-bg" id="animatedBg"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">PANXMODZ</h1>
+            <p class="tagline">GAMING CONTENT CREATOR</p>
+            <p class="gaming-text">Connect with me on all platforms!</p>
+        </header>
+
+        <!-- Tombol Media Sosial -->
+        <div class="buttons-grid">
+            <!-- TikTok -->
+            <a href="https://tiktok.com/@panxmodz" target="_blank" class="social-btn tiktok-btn">
+                <i class="fab fa-tiktok"></i>
+                <div class="btn-text">
+                    <span class="btn-title">TikTok</span>
+                    <span class="btn-subtitle">@panxmodz • Short gaming videos</span>
+                </div>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@panxmodz" target="_blank" class="social-btn youtube-btn">
+                <i class="fab fa-youtube"></i>
+                <div class="btn-text">
+                    <span class="btn-title">YouTube</span>
+                    <span class="btn-subtitle">@panxmodz • Full gaming content</span>
+                </div>
+            </a>
+
+            <!-- WhatsApp Channel -->
+            <a href="https://whatsapp.com/channel/0029VbBTRrj9sBID5ax08l2x" target="_blank" class="social-btn whatsapp-btn">
+                <i class="fab fa-whatsapp"></i>
+                <div class="btn-text">
+                    <span class="btn-title">WhatsApp Channel</span>
+                    <span class="btn-subtitle">Updates & announcements</span>
+                </div>
+            </a>
+
+            <!-- Admin 1 -->
+            <a href="http://wa.me/6285882337743" target="_blank" class="social-btn admin-btn">
+                <i class="fas fa-headset"></i>
+                <div class="btn-text">
+                    <span class="btn-title">Admin 1</span>
+                    <span class="btn-subtitle">Contact for business inquiries</span>
+                </div>
+            </a>
+
+            <!-- Admin 2 -->
+            <a href="http://wa.me/6285882337743" target="_blank" class="social-btn admin-btn">
+                <i class="fas fa-user-shield"></i>
+                <div class="btn-text">
+                    <span class="btn-title">Admin 2</span>
+                    <span class="btn-subtitle">Technical support & assistance</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="gaming-text">PANXMODZ GAMING NETWORK</p>
+            <p>© 2023 All content and graphics are property of PanxModz</p>
+            <p>Designed with gaming aesthetics in mind</p>
+        </footer>
+    </div>
+
+    <script>
+        // Membuat partikel background
+        document.addEventListener('DOMContentLoaded', function() {
+            const bg = document.getElementById('animatedBg');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Ukuran acak
+                const size = Math.random() * 5 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posisi acak
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Warna acak
+                const colors = [
+                    'rgba(255, 0, 255, 0.7)',
+                    'rgba(0, 255, 255, 0.7)',
+                    'rgba(255, 255, 0, 0.7)',
+                    'rgba(0, 255, 0, 0.7)'
+                ];
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Animasi dengan durasi acak
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Delay acak
+                const delay = Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                
+                bg.appendChild(particle);
+            }
+            
+            // Efek hover tambahan untuk tombol
+            const buttons = document.querySelectorAll('.social-btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('i');
+                    icon.style.transform = 'scale(1.2) rotate(5deg)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('i');
+                    icon.style.transform = 'scale(1) rotate(0deg)';
+                });
+            });
+            
+            // Efek teks berkedip
+            const gamingTexts = document.querySelectorAll('.gaming-text');
+            setInterval(() => {
+                gamingTexts.forEach(text => {
+                    text.style.animation = 'none';
+                    setTimeout(() => {
+                        text.style.animation = '';
+                    }, 10);
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
